@@ -1,0 +1,32 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/public/css/style.css")
+  body
+    .container
+      h1= title
+      
+      .actions
+        a(href="/users/create").btn.btn-primary Создать нового пользователя
+      
+      if users.length > 0
+        table
+          thead
+            tr
+              th ID
+              th Имя
+              th Email
+          tbody
+            each user in users
+              tr
+                td= user.id
+                td= user.name
+                td= user.email
+      else
+        p Нет пользователей в системе
+      
+      .navigation
+        a(href="/") На главную
