@@ -12,7 +12,7 @@ body {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
     background: white;
     border-radius: 10px;
@@ -47,6 +47,11 @@ tr:hover {
     background-color: #f5f5f5;
 }
 
+.actions-cell {
+    text-align: center;
+    width: 120px;
+}
+
 .user-form {
     max-width: 500px;
     margin: 0 auto;
@@ -79,45 +84,74 @@ input:focus {
 
 .btn {
     display: inline-block;
-    padding: 10px 20px;
+    padding: 8px 16px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     text-decoration: none;
     font-size: 14px;
-    margin-right: 10px;
+    margin: 0 5px;
+    transition: all 0.3s;
 }
 
 .btn-primary {
     background-color: #667eea;
     color: white;
+    padding: 10px 20px;
 }
 
 .btn-primary:hover {
     background-color: #5a67d8;
+    transform: translateY(-2px);
 }
 
 .btn-success {
     background-color: #48bb78;
     color: white;
+    padding: 10px 20px;
 }
 
 .btn-success:hover {
     background-color: #38a169;
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
     background-color: #a0aec0;
     color: white;
+    padding: 10px 20px;
 }
 
 .btn-secondary:hover {
     background-color: #718096;
 }
 
+.btn-edit {
+    background-color: #4299e1;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #3182ce;
+}
+
+.btn-delete {
+    background-color: #f56565;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #e53e3e;
+}
+
 .actions {
     margin: 20px 0;
     text-align: center;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
 }
 
 .navigation {
@@ -134,4 +168,10 @@ input:focus {
 
 .navigation a:hover {
     text-decoration: underline;
+}
+
+.info {
+    text-align: center;
+    color: #718096;
+    padding: 40px;
 }

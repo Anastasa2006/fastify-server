@@ -10,23 +10,29 @@ html(lang="ru")
       h1= title
       
       .actions
-        a(href="/users/create").btn.btn-primary Создать нового пользователя
+        a(href="/users/create").btn.btn-primary ➕ Создать пользователя
       
-      if users.length > 0
+      if users && users.length > 0
         table
           thead
             tr
               th ID
               th Имя
               th Email
+              th(colspan="2") Действия
           tbody
             each user in users
               tr
                 td= user.id
                 td= user.name
                 td= user.email
+                td.actions-cell
+                  a(href=`/users/edit/${user.id}`).btn.btn-edit ✏️ Редактировать
+                td.actions-cell
+                  form(action=`/users/delete/${user.id}`, method="POST", onsubmit="return confirm('Вы уверены, что хотите удалить пользователя?')")
+                    button(type="submit").btn.btn-delete 🗑️ Удалить
       else
-        p Нет пользователей в системе
+        p.info Нет пользователей в системе
       
       .navigation
         a(href="/") На главную

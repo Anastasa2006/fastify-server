@@ -1,0 +1,26 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/public/css/style.css")
+  body
+    .container
+      h1= title
+      
+      form(action=`/users/edit/${user.id}`, method="POST").user-form
+        .form-group
+          label(for="name") Имя:
+          input(type="text", id="name", name="name", value=user.name, required)
+        
+        .form-group
+          label(for="email") Email:
+          input(type="email", id="email", name="email", value=user.email, required)
+        
+        .form-actions
+          button(type="submit").btn.btn-success 💾 Сохранить
+          a(href="/users").btn.btn-secondary ❌ Отмена
+      
+      .navigation
+        a(href="/users") ← Назад к списку
